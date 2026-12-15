@@ -1,0 +1,99 @@
+{
+  "engine": "SQLite; original DDL adapted only for local foreign key syntax",
+  "tables": 4,
+  "columns": 35,
+  "foreign_keys": 3,
+  "analytics_queries_passed": 10,
+  "quality_checks": {
+    "duplicate_user_day": 0,
+    "missing_eligible_snapshot": 0,
+    "wrong_scd_version": 0,
+    "scd_overlap": 0,
+    "current_version_count": 0,
+    "invalid_scd_period": 0,
+    "negative_counts": 0,
+    "inactive_has_activity": 0,
+    "active_missing_session": 0,
+    "duplicate_junk_combo": 0,
+    "junk_combo_count": 0,
+    "cohort_mismatch": 0,
+    "unstable_signup": 0
+  },
+  "negative_tests_passed": 3,
+  "snapshot_rows": 323,
+  "active_user_days": 13,
+  "sessions": 15,
+  "monthly_active_users": [
+    [
+      2026,
+      1,
+      3
+    ],
+    [
+      2026,
+      2,
+      3
+    ],
+    [
+      2026,
+      3,
+      3
+    ]
+  ],
+  "march_wau_1_to_7": 3,
+  "cohort_retention": [
+    [
+      "2026-01",
+      "2026-01",
+      3,
+      3,
+      100.0
+    ],
+    [
+      "2026-01",
+      "2026-02",
+      3,
+      2,
+      66.67
+    ],
+    [
+      "2026-01",
+      "2026-03",
+      3,
+      2,
+      66.67
+    ],
+    [
+      "2026-02",
+      "2026-02",
+      1,
+      1,
+      100.0
+    ],
+    [
+      "2026-02",
+      "2026-03",
+      1,
+      1,
+      100.0
+    ]
+  ],
+  "weighted_avg_session_seconds": 182.0,
+  "historical_tier_engagement": [
+    [
+      "free",
+      205,
+      8,
+      9,
+      10
+    ],
+    [
+      "premium",
+      118,
+      5,
+      6,
+      15
+    ]
+  ],
+  "daily_peak": 3
+}

@@ -1,0 +1,752 @@
+{
+  "tables": [
+    {
+      "id": "t-fact-daily-user-engagement",
+      "name": "fact_daily_user_engagement",
+      "fields": [
+        {
+          "id": "f-fdue-date",
+          "name": "date_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-date",
+            "fieldId": "f-dd-key"
+          }
+        },
+        {
+          "id": "f-fdue-user",
+          "name": "user_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-user",
+            "fieldId": "f-du-key"
+          }
+        },
+        {
+          "id": "f-fdue-junk",
+          "name": "engagement_junk_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-engagement-junk",
+            "fieldId": "f-dej-key"
+          }
+        },
+        {
+          "id": "f-fdue-active",
+          "name": "is_active",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-fdue-sessions",
+          "name": "session_count",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-fdue-actions",
+          "name": "total_actions",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-fdue-duration",
+          "name": "avg_session_duration_seconds",
+          "type": "DECIMAL(10,2)",
+          "isPrimary": false,
+          "isNullable": true,
+          "isUnique": false
+        },
+        {
+          "id": "f-fdue-first",
+          "name": "first_session_time",
+          "type": "TIME",
+          "isPrimary": false,
+          "isNullable": true,
+          "isUnique": false
+        },
+        {
+          "id": "f-fdue-last",
+          "name": "last_session_time",
+          "type": "TIME",
+          "isPrimary": false,
+          "isNullable": true,
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "id": "t-dim-date",
+      "name": "dim_date",
+      "fields": [
+        {
+          "id": "f-dd-key",
+          "name": "date_dim_key",
+          "type": "INT",
+          "isPrimary": true,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dd-date",
+          "name": "calendar_date",
+          "type": "DATE",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": true
+        },
+        {
+          "id": "f-dd-dow",
+          "name": "day_of_week",
+          "type": "VARCHAR(10)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dd-dom",
+          "name": "day_of_month",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dd-week",
+          "name": "week_of_year",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dd-month",
+          "name": "month",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dd-monthname",
+          "name": "month_name",
+          "type": "VARCHAR(10)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dd-quarter",
+          "name": "quarter",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dd-year",
+          "name": "year",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dd-weekend",
+          "name": "is_weekend",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "id": "t-dim-user",
+      "name": "dim_user",
+      "fields": [
+        {
+          "id": "f-du-key",
+          "name": "user_dim_key",
+          "type": "INT",
+          "isPrimary": true,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-du-id",
+          "name": "user_id",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-du-email",
+          "name": "email",
+          "type": "VARCHAR(255)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-du-signup",
+          "name": "signup_date",
+          "type": "DATE",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-du-cohort",
+          "name": "signup_cohort_month",
+          "type": "VARCHAR(7)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-du-tier",
+          "name": "user_tier",
+          "type": "VARCHAR(20)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-du-country",
+          "name": "country",
+          "type": "VARCHAR(100)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-du-effective",
+          "name": "effective_date",
+          "type": "DATE",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-du-end",
+          "name": "end_date",
+          "type": "DATE",
+          "isPrimary": false,
+          "isNullable": true,
+          "isUnique": false
+        },
+        {
+          "id": "f-du-current",
+          "name": "is_current",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "id": "t-dim-engagement-junk",
+      "name": "dim_engagement_junk",
+      "fields": [
+        {
+          "id": "f-dej-key",
+          "name": "engagement_junk_dim_key",
+          "type": "INT",
+          "isPrimary": true,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dej-like",
+          "name": "did_like",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dej-share",
+          "name": "did_share",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dej-comment",
+          "name": "did_comment",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dej-create",
+          "name": "did_create",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dej-level",
+          "name": "engagement_level",
+          "type": "VARCHAR(20)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "name": "fact_to_date",
+      "sourceTableId": "t-fact-daily-user-engagement",
+      "sourceFieldId": "f-fdue-date",
+      "targetTableId": "t-dim-date",
+      "targetFieldId": "f-dd-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r2",
+      "name": "fact_to_user",
+      "sourceTableId": "t-fact-daily-user-engagement",
+      "sourceFieldId": "f-fdue-user",
+      "targetTableId": "t-dim-user",
+      "targetFieldId": "f-du-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r3",
+      "name": "fact_to_engagement",
+      "sourceTableId": "t-fact-daily-user-engagement",
+      "sourceFieldId": "f-fdue-junk",
+      "targetTableId": "t-dim-engagement-junk",
+      "targetFieldId": "f-dej-key",
+      "type": "many-to-one"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "t-fact-daily-user-engagement",
+      "type": "tableNode",
+      "position": {
+        "x": 0,
+        "y": 434
+      },
+      "data": {
+        "table": {
+          "id": "t-fact-daily-user-engagement",
+          "name": "fact_daily_user_engagement",
+          "fields": [
+            {
+              "id": "f-fdue-date",
+              "name": "date_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-date",
+                "fieldId": "f-dd-key"
+              }
+            },
+            {
+              "id": "f-fdue-user",
+              "name": "user_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-user",
+                "fieldId": "f-du-key"
+              }
+            },
+            {
+              "id": "f-fdue-junk",
+              "name": "engagement_junk_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-engagement-junk",
+                "fieldId": "f-dej-key"
+              }
+            },
+            {
+              "id": "f-fdue-active",
+              "name": "is_active",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-fdue-sessions",
+              "name": "session_count",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-fdue-actions",
+              "name": "total_actions",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-fdue-duration",
+              "name": "avg_session_duration_seconds",
+              "type": "DECIMAL(10,2)",
+              "isPrimary": false,
+              "isNullable": true,
+              "isUnique": false
+            },
+            {
+              "id": "f-fdue-first",
+              "name": "first_session_time",
+              "type": "TIME",
+              "isPrimary": false,
+              "isNullable": true,
+              "isUnique": false
+            },
+            {
+              "id": "f-fdue-last",
+              "name": "last_session_time",
+              "type": "TIME",
+              "isPrimary": false,
+              "isNullable": true,
+              "isUnique": false
+            }
+          ]
+        }
+      },
+      "width": 293,
+      "height": 391
+    },
+    {
+      "id": "t-dim-date",
+      "type": "tableNode",
+      "position": {
+        "x": 380,
+        "y": 0
+      },
+      "data": {
+        "table": {
+          "id": "t-dim-date",
+          "name": "dim_date",
+          "fields": [
+            {
+              "id": "f-dd-key",
+              "name": "date_dim_key",
+              "type": "INT",
+              "isPrimary": true,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dd-date",
+              "name": "calendar_date",
+              "type": "DATE",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": true
+            },
+            {
+              "id": "f-dd-dow",
+              "name": "day_of_week",
+              "type": "VARCHAR(10)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dd-dom",
+              "name": "day_of_month",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dd-week",
+              "name": "week_of_year",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dd-month",
+              "name": "month",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dd-monthname",
+              "name": "month_name",
+              "type": "VARCHAR(10)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dd-quarter",
+              "name": "quarter",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dd-year",
+              "name": "year",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dd-weekend",
+              "name": "is_weekend",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            }
+          ]
+        }
+      },
+      "width": 260,
+      "height": 427
+    },
+    {
+      "id": "t-dim-user",
+      "type": "tableNode",
+      "position": {
+        "x": 380,
+        "y": 420
+      },
+      "data": {
+        "table": {
+          "id": "t-dim-user",
+          "name": "dim_user",
+          "fields": [
+            {
+              "id": "f-du-key",
+              "name": "user_dim_key",
+              "type": "INT",
+              "isPrimary": true,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-du-id",
+              "name": "user_id",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-du-email",
+              "name": "email",
+              "type": "VARCHAR(255)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-du-signup",
+              "name": "signup_date",
+              "type": "DATE",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-du-cohort",
+              "name": "signup_cohort_month",
+              "type": "VARCHAR(7)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-du-tier",
+              "name": "user_tier",
+              "type": "VARCHAR(20)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-du-country",
+              "name": "country",
+              "type": "VARCHAR(100)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-du-effective",
+              "name": "effective_date",
+              "type": "DATE",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-du-end",
+              "name": "end_date",
+              "type": "DATE",
+              "isPrimary": false,
+              "isNullable": true,
+              "isUnique": false
+            },
+            {
+              "id": "f-du-current",
+              "name": "is_current",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            }
+          ]
+        }
+      },
+      "width": 260,
+      "height": 427
+    },
+    {
+      "id": "t-dim-engagement-junk",
+      "type": "tableNode",
+      "position": {
+        "x": 380,
+        "y": 840
+      },
+      "data": {
+        "table": {
+          "id": "t-dim-engagement-junk",
+          "name": "dim_engagement_junk",
+          "fields": [
+            {
+              "id": "f-dej-key",
+              "name": "engagement_junk_dim_key",
+              "type": "INT",
+              "isPrimary": true,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dej-like",
+              "name": "did_like",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dej-share",
+              "name": "did_share",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dej-comment",
+              "name": "did_comment",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dej-create",
+              "name": "did_create",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dej-level",
+              "name": "engagement_level",
+              "type": "VARCHAR(20)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            }
+          ]
+        }
+      },
+      "width": 260,
+      "height": 285
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-r1",
+      "source": "t-fact-daily-user-engagement",
+      "target": "t-dim-date",
+      "sourceHandle": "f-fdue-date-source",
+      "targetHandle": "f-dd-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r2",
+      "source": "t-fact-daily-user-engagement",
+      "target": "t-dim-user",
+      "sourceHandle": "f-fdue-user-source",
+      "targetHandle": "f-du-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r3",
+      "source": "t-fact-daily-user-engagement",
+      "target": "t-dim-engagement-junk",
+      "sourceHandle": "f-fdue-junk-source",
+      "targetHandle": "f-dej-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    }
+  ],
+  "timestamp": 1797297723508,
+  "version": "1.0"
+}
